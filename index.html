@@ -3365,6 +3365,171 @@ form button[type="submit"]:hover {
 }
 </style>
 
+
+<style id="DAVID_JOURNAL_FULLSCREEN_VIEWER_V1">
+/* Full-screen journal story windows */
+.journal-article-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 !important;
+  margin: 0;
+  background: #f7f5ef;
+  scroll-margin: 0;
+}
+
+.journal-article-page:target {
+  display: block;
+}
+
+.journal-article-wrap {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.journal-article-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 68vh;
+  min-height: 460px;
+  max-height: 760px;
+  overflow: hidden;
+  margin: 0;
+  padding: 90px max(7vw, 25px) 65px;
+  box-sizing: border-box;
+  background: #17231c;
+}
+
+.journal-article-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 12, 9, .94) 0%,
+    rgba(5, 12, 9, .55) 48%,
+    rgba(5, 12, 9, .15) 100%
+  );
+  z-index: 1;
+}
+
+.journal-article-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.journal-article-hero .journal-eyebrow,
+.journal-article-hero h2 {
+  position: relative;
+  z-index: 2;
+  max-width: 1050px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  color: #fff;
+}
+
+.journal-article-hero .journal-eyebrow {
+  color: #e2bd79;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 18px;
+}
+
+.journal-article-hero h2 {
+  font-size: clamp(32px, 5.5vw, 65px);
+  line-height: 1.12;
+  margin-top: 0;
+  margin-bottom: 0;
+  text-shadow: 0 3px 20px rgba(0,0,0,.3);
+}
+
+.journal-article-wrap > .journal-back-link:first-child {
+  position: absolute;
+  z-index: 5;
+  top: 28px;
+  left: max(25px, 5vw);
+  margin: 0;
+  padding: 13px 19px;
+  color: #fff;
+  background: rgba(10, 18, 14, .65);
+  border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+
+.journal-article-body {
+  max-width: 820px;
+  padding: 65px 25px 90px;
+  margin: 0 auto;
+  color: #33382e;
+}
+
+.journal-article-body h2 {
+  display: none;
+}
+
+.journal-article-body p {
+  font-size: 16px;
+  line-height: 1.95;
+  margin-bottom: 24px;
+}
+
+.journal-article-body .journal-article-intro {
+  font-size: 20px;
+  line-height: 1.75;
+  color: #68685d;
+  margin-bottom: 38px;
+}
+
+.journal-article-cta {
+  margin-top: 55px;
+}
+
+@media (max-width: 600px) {
+  .journal-article-hero {
+    height: 58vh;
+    min-height: 390px;
+    padding: 85px 22px 42px;
+  }
+
+  .journal-article-hero h2 {
+    font-size: clamp(30px, 9vw, 43px);
+    line-height: 1.15;
+  }
+
+  .journal-article-wrap > .journal-back-link:first-child {
+    top: 18px;
+    left: 16px;
+    font-size: 9px;
+    padding: 11px 13px;
+  }
+
+  .journal-article-body {
+    padding: 38px 22px 65px;
+  }
+
+  .journal-article-body .journal-article-intro {
+    font-size: 17px;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -4058,7 +4223,7 @@ form button[type="submit"]:hover {
 
     <article class="journal-feature">
       <div class="journal-feature-image">
-        <img src="./images/great-migration.jpeg" alt="Wildebeest moving across the African savannah during the Great Migration">
+        <img src="./tailor-made-luxury-safaris-africa-geographic.jpeg" alt="Wildebeest moving across the African savannah during the Great Migration">
         <span class="journal-image-tag">FEATURED JOURNEY</span>
       </div>
 
@@ -4103,41 +4268,27 @@ form button[type="submit"]:hover {
 
       <article class="journal-card">
         <div class="journal-card-image">
-          <img src="./images/elephants.jpeg" alt="African elephants in the Amboseli landscape" loading="lazy">
+          <img src="./elephants.jpeg" alt="African elephants in the Amboseli landscape" loading="lazy">
           <span>WILDLIFE</span>
         </div>
         <div class="journal-card-content">
           <small>AMBOSELI NATIONAL PARK</small>
           <h3>Beneath Kilimanjaro: Discovering the Elephant Kingdom of Amboseli</h3>
           <p>Few safari scenes are as memorable as elephants crossing the open plains with the great mountain rising in the distance. Discover Amboseli's wetlands, wildlife and unforgettable scenery.</p>
-          <details>
-            <summary>READ THE STORY <span>+</span></summary>
-            <div class="journal-more">
-              <p>Amboseli is a landscape of contrasts. Dry open plains meet wetlands fed by underground water, creating habitats that support a remarkable variety of wildlife. Its elephant herds are among the park's most recognisable attractions, and watching family groups interact offers a special insight into the social lives of these intelligent animals.</p>
-              <p>Early mornings can bring beautiful light across the plains, while clear weather may reveal views of Mount Kilimanjaro. A thoughtful safari here includes time to observe rather than simply rush between sightings. Bring your camera, listen to your guide and enjoy the changing scenery.</p>
-              <p>For travellers who love elephants, photography and dramatic landscapes, Amboseli deserves a place on the itinerary.</p>
-            </div>
-          </details>
+          <a class="journal-read-more" href="#journal-story-1">READ MORE <span>→</span></a>
         </div>
       </article>
 
       <article class="journal-card">
         <div class="journal-card-image">
-          <img src="./images/red-elephants-in-tsavo-east-1.jpeg" alt="Red elephants in Tsavo East National Park" loading="lazy">
+          <img src="./red%20elephants%20in%20Tsavo%20East%20(1).jpeg" alt="Red elephants in Tsavo East National Park" loading="lazy">
           <span>WILDERNESS</span>
         </div>
         <div class="journal-card-content">
           <small>TSAVO EAST & WEST</small>
           <h3>The Red Giants of Tsavo: Exploring Kenya's Vast Wilderness</h3>
           <p>Discover the distinctive red elephants, open horizons and rugged beauty that make the Tsavo ecosystem one of Kenya's most fascinating safari regions.</p>
-          <details>
-            <summary>READ THE STORY <span>+</span></summary>
-            <div class="journal-more">
-              <p>Tsavo is a destination for travellers who appreciate space, scenery and the feeling of being immersed in a vast natural environment. The eastern side is known for its broad landscapes and red-dusted elephants, whose colour comes from the soil they use for dust bathing.</p>
-              <p>Tsavo West brings a different character, with volcanic formations, hills, springs and varied habitats. Mzima Springs is a particularly striking feature, where clear water emerges and supports wildlife in the surrounding landscape.</p>
-              <p>Together, Tsavo East and Tsavo West offer a rewarding safari experience with varied scenery and opportunities to appreciate Kenya's wild spaces.</p>
-            </div>
-          </details>
+          <a class="journal-read-more" href="#journal-story-2">READ MORE <span>→</span></a>
         </div>
       </article>
 
@@ -4150,75 +4301,46 @@ form button[type="submit"]:hover {
           <small>MAASAI MARA</small>
           <h3>The Great Migration: A Front-Row Seat to Nature's Greatest Journey</h3>
           <p>Learn about the seasonal movement of wildebeest and zebra through the Mara-Serengeti ecosystem and how to plan a memorable migration-season safari.</p>
-          <details>
-            <summary>READ THE STORY <span>+</span></summary>
-            <div class="journal-more">
-              <p>The Great Migration is a continuous movement of wildebeest, zebra and other grazing animals across the wider Serengeti-Mara ecosystem. The herds respond to rainfall and the availability of fresh grass, so their movements change from year to year.</p>
-              <p>Kenya's Maasai Mara is an important part of this journey. Visitors may have opportunities to see large herds on the plains, and at certain times dramatic river activity can take place. However, wildlife follows nature's schedule: no particular crossing or sighting can be promised.</p>
-              <p>When planning a migration safari, allow flexibility, choose knowledgeable guides and remember that the Mara offers excellent wildlife experiences throughout the year.</p>
-            </div>
-          </details>
+          <a class="journal-read-more" href="#journal-story-3">READ MORE <span>→</span></a>
         </div>
       </article>
 
       <article class="journal-card">
         <div class="journal-card-image">
-          <img src="./images/nairobi-national-park-africa-s-most-surprising-safari-experience.jpeg" alt="Wildlife and open landscapes at Nairobi National Park" loading="lazy">
+          <img src="./nairobi-national-park-africa-s-most-surprising-safari-experience.jpeg" alt="Wildlife and open landscapes at Nairobi National Park" loading="lazy">
           <span>CITY & NATURE</span>
         </div>
         <div class="journal-card-content">
           <small>NAIROBI, KENYA</small>
           <h3>From Nairobi to the Wild: An Unexpected Safari Just Outside the City</h3>
           <p>Explore how a Kenyan adventure can begin close to the capital, where wildlife, city experiences and convenient day trips come together.</p>
-          <details>
-            <summary>READ THE STORY <span>+</span></summary>
-            <div class="journal-more">
-              <p>Nairobi offers a unique introduction to Kenya. It is a lively capital with restaurants, markets, museums and a growing creative scene, yet it is also home to Nairobi National Park, where wildlife lives against a striking city skyline.</p>
-              <p>Depending on your interests, a visit can be combined with other experiences around the city, such as the Giraffe Centre or the David Sheldrick Wildlife Trust, subject to their visitor arrangements and availability.</p>
-              <p>For travellers with limited time, Nairobi can be much more than an arrival point. It can be the beginning of a memorable Kenyan experience.</p>
-            </div>
-          </details>
+          <a class="journal-read-more" href="#journal-story-4">READ MORE <span>→</span></a>
         </div>
       </article>
 
       <article class="journal-card">
         <div class="journal-card-image">
-          <img src="./images/diani-beach-kenya-3.jpeg" alt="Beautiful tropical beach on the Kenyan coast" loading="lazy">
+          <img src="./seychelles.jpeg" alt="Beautiful tropical beach on the Kenyan coast" loading="lazy">
           <span>COASTAL ESCAPES</span>
         </div>
         <div class="journal-card-content">
           <small>DIANI & THE INDIAN OCEAN</small>
           <h3>Kenya Beyond Safari: Discovering the Coast, Culture and Ocean</h3>
           <p>Trade the savannah for white sands, warm ocean waters, coastal heritage and a slower rhythm along Kenya's beautiful Indian Ocean shoreline.</p>
-          <details>
-            <summary>READ THE STORY <span>+</span></summary>
-            <div class="journal-more">
-              <p>Kenya's coast offers a wonderful contrast to the inland safari circuit. Diani is known for its white sandy beaches and tropical atmosphere, while other coastal destinations offer their own blend of ocean views, local food and heritage.</p>
-              <p>Travellers can enjoy time by the sea, explore coastal towns, discover Swahili culture and learn about the region's history. Activities depend on weather and local conditions, but the coast offers plenty of ways to unwind after days spent on safari.</p>
-              <p>A safari-and-beach holiday can combine two very different sides of Kenya in one journey.</p>
-            </div>
-          </details>
+          <a class="journal-read-more" href="#journal-story-5">READ MORE <span>→</span></a>
         </div>
       </article>
 
       <article class="journal-card">
         <div class="journal-card-image">
-          <img src="./images/african-masai-culture.jpeg" alt="Maasai cultural traditions in Kenya" loading="lazy">
+          <img src="./Luxury%20African%20Safari%20with%20Giraffes%20Near%20Mount%20Kilimanjaro%20_%20Tanzania%20Wildlife%20Adventure.jpeg" alt="Maasai cultural traditions in Kenya" loading="lazy">
           <span>PEOPLE & CULTURE</span>
         </div>
         <div class="journal-card-content">
           <small>RESPONSIBLE TRAVEL</small>
           <h3>Travelling Responsibly: Making Your Safari Matter</h3>
           <p>Discover how respectful wildlife viewing, community partnerships and thoughtful travel choices can help support the places you visit.</p>
-          <details>
-            <summary>READ THE STORY <span>+</span></summary>
-            <div class="journal-more">
-              <p>A responsible safari begins with respect. Wildlife should be observed without disturbing animals, guides' instructions should be followed, and visitors should avoid littering or leaving designated routes where prohibited.</p>
-              <p>Travellers can also make thoughtful choices about where they stay and who they travel with. Community-owned conservancies, locally operated experiences and businesses that employ people from nearby communities can help tourism contribute to local livelihoods.</p>
-              <p>Cultural experiences should be approached with curiosity and consideration. Ask before taking photographs, listen to the people sharing their traditions and remember that communities are living cultures, not attractions.</p>
-              <p>Small decisions can make a meaningful difference to the future of the destinations we love.</p>
-            </div>
-          </details>
+          <a class="journal-read-more" href="#journal-story-6">READ MORE <span>→</span></a>
         </div>
       </article>
 
@@ -4233,6 +4355,236 @@ form button[type="submit"]:hover {
   </div>
 </section>
 <!-- END DAVID_TRAVEL_JOURNAL_V1 -->
+
+
+<!-- DAVID_JOURNAL_ARTICLE_PAGES_V1 -->
+
+<section id="journal-story-1" class="journal-article-page">
+  <div class="journal-article-wrap">
+    <a class="journal-back-link" href="#journal">← BACK TO TRAVEL JOURNAL</a>
+    <div class="journal-article-hero">
+      <img src="./elephants.jpeg" alt="Beneath Kilimanjaro: Discovering the Elephant Kingdom of Amboseli">
+    </div>
+    <div class="journal-article-body">
+      <span class="journal-eyebrow">AMBOSELI NATIONAL PARK</span>
+      <h2>Beneath Kilimanjaro: Discovering the Elephant Kingdom of Amboseli</h2>
+      <p class="journal-article-intro">Few safari scenes are as memorable as elephants crossing the open plains with the great mountain rising in the distance. Discover Amboseli's wetlands, wildlife and unforgettable scenery.</p>
+      <p>Amboseli is a landscape of contrasts. Dry open plains meet wetlands fed by underground water, creating habitats that support a remarkable variety of wildlife. Its elephant herds are among the park's most recognisable attractions, and watching family groups interact offers a special insight into the social lives of these intelligent animals.</p>
+<p>Early mornings can bring beautiful light across the plains, while clear weather may reveal views of Mount Kilimanjaro. A thoughtful safari here includes time to observe rather than simply rush between sightings. Bring your camera, listen to your guide and enjoy the changing scenery.</p>
+<p>For travellers who love elephants, photography and dramatic landscapes, Amboseli deserves a place on the itinerary.</p>
+      <div class="journal-article-cta">
+        <h3>Ready to experience this journey?</h3>
+        <p>Let David's Pristine Tours help you create a memorable African adventure.</p>
+        <a class="journal-gold-link" href="#enquiry">PLAN YOUR JOURNEY →</a>
+      </div>
+      <a class="journal-back-link" href="#journal">← EXPLORE MORE STORIES</a>
+    </div>
+  </div>
+</section>
+
+<section id="journal-story-2" class="journal-article-page">
+  <div class="journal-article-wrap">
+    <a class="journal-back-link" href="#journal">← BACK TO TRAVEL JOURNAL</a>
+    <div class="journal-article-hero">
+      <img src="./red%20elephants%20in%20Tsavo%20East%20(1).jpeg" alt="The Red Giants of Tsavo: Exploring Kenya's Vast Wilderness">
+    </div>
+    <div class="journal-article-body">
+      <span class="journal-eyebrow">TSAVO EAST & WEST</span>
+      <h2>The Red Giants of Tsavo: Exploring Kenya's Vast Wilderness</h2>
+      <p class="journal-article-intro">Discover the distinctive red elephants, open horizons and rugged beauty that make the Tsavo ecosystem one of Kenya's most fascinating safari regions.</p>
+      <p>Tsavo is a destination for travellers who appreciate space, scenery and the feeling of being immersed in a vast natural environment. The eastern side is known for its broad landscapes and red-dusted elephants, whose colour comes from the soil they use for dust bathing.</p>
+<p>Tsavo West brings a different character, with volcanic formations, hills, springs and varied habitats. Mzima Springs is a particularly striking feature, where clear water emerges and supports wildlife in the surrounding landscape.</p>
+<p>Together, Tsavo East and Tsavo West offer a rewarding safari experience with varied scenery and opportunities to appreciate Kenya's wild spaces.</p>
+      <div class="journal-article-cta">
+        <h3>Ready to experience this journey?</h3>
+        <p>Let David's Pristine Tours help you create a memorable African adventure.</p>
+        <a class="journal-gold-link" href="#enquiry">PLAN YOUR JOURNEY →</a>
+      </div>
+      <a class="journal-back-link" href="#journal">← EXPLORE MORE STORIES</a>
+    </div>
+  </div>
+</section>
+
+<section id="journal-story-3" class="journal-article-page">
+  <div class="journal-article-wrap">
+    <a class="journal-back-link" href="#journal">← BACK TO TRAVEL JOURNAL</a>
+    <div class="journal-article-hero">
+      <img src="./images/great-migration.jpeg" alt="The Great Migration: A Front-Row Seat to Nature's Greatest Journey">
+    </div>
+    <div class="journal-article-body">
+      <span class="journal-eyebrow">MAASAI MARA</span>
+      <h2>The Great Migration: A Front-Row Seat to Nature's Greatest Journey</h2>
+      <p class="journal-article-intro">Learn about the seasonal movement of wildebeest and zebra through the Mara-Serengeti ecosystem and how to plan a memorable migration-season safari.</p>
+      <p>The Great Migration is a continuous movement of wildebeest, zebra and other grazing animals across the wider Serengeti-Mara ecosystem. The herds respond to rainfall and the availability of fresh grass, so their movements change from year to year.</p>
+<p>Kenya's Maasai Mara is an important part of this journey. Visitors may have opportunities to see large herds on the plains, and at certain times dramatic river activity can take place. However, wildlife follows nature's schedule: no particular crossing or sighting can be promised.</p>
+<p>When planning a migration safari, allow flexibility, choose knowledgeable guides and remember that the Mara offers excellent wildlife experiences throughout the year.</p>
+      <div class="journal-article-cta">
+        <h3>Ready to experience this journey?</h3>
+        <p>Let David's Pristine Tours help you create a memorable African adventure.</p>
+        <a class="journal-gold-link" href="#enquiry">PLAN YOUR JOURNEY →</a>
+      </div>
+      <a class="journal-back-link" href="#journal">← EXPLORE MORE STORIES</a>
+    </div>
+  </div>
+</section>
+
+<section id="journal-story-4" class="journal-article-page">
+  <div class="journal-article-wrap">
+    <a class="journal-back-link" href="#journal">← BACK TO TRAVEL JOURNAL</a>
+    <div class="journal-article-hero">
+      <img src="./nairobi-national-park-africa-s-most-surprising-safari-experience.jpeg" alt="From Nairobi to the Wild: An Unexpected Safari Just Outside the City">
+    </div>
+    <div class="journal-article-body">
+      <span class="journal-eyebrow">NAIROBI, KENYA</span>
+      <h2>From Nairobi to the Wild: An Unexpected Safari Just Outside the City</h2>
+      <p class="journal-article-intro">Explore how a Kenyan adventure can begin close to the capital, where wildlife, city experiences and convenient day trips come together.</p>
+      <p>Nairobi offers a unique introduction to Kenya. It is a lively capital with restaurants, markets, museums and a growing creative scene, yet it is also home to Nairobi National Park, where wildlife lives against a striking city skyline.</p>
+<p>Depending on your interests, a visit can be combined with other experiences around the city, such as the Giraffe Centre or the David Sheldrick Wildlife Trust, subject to their visitor arrangements and availability.</p>
+<p>For travellers with limited time, Nairobi can be much more than an arrival point. It can be the beginning of a memorable Kenyan experience.</p>
+      <div class="journal-article-cta">
+        <h3>Ready to experience this journey?</h3>
+        <p>Let David's Pristine Tours help you create a memorable African adventure.</p>
+        <a class="journal-gold-link" href="#enquiry">PLAN YOUR JOURNEY →</a>
+      </div>
+      <a class="journal-back-link" href="#journal">← EXPLORE MORE STORIES</a>
+    </div>
+  </div>
+</section>
+
+<section id="journal-story-5" class="journal-article-page">
+  <div class="journal-article-wrap">
+    <a class="journal-back-link" href="#journal">← BACK TO TRAVEL JOURNAL</a>
+    <div class="journal-article-hero">
+      <img src="./seychelles.jpeg" alt="Kenya Beyond Safari: Discovering the Coast, Culture and Ocean">
+    </div>
+    <div class="journal-article-body">
+      <span class="journal-eyebrow">DIANI & THE INDIAN OCEAN</span>
+      <h2>Kenya Beyond Safari: Discovering the Coast, Culture and Ocean</h2>
+      <p class="journal-article-intro">Trade the savannah for white sands, warm ocean waters, coastal heritage and a slower rhythm along Kenya's beautiful Indian Ocean shoreline.</p>
+      <p>Kenya's coast offers a wonderful contrast to the inland safari circuit. Diani is known for its white sandy beaches and tropical atmosphere, while other coastal destinations offer their own blend of ocean views, local food and heritage.</p>
+<p>Travellers can enjoy time by the sea, explore coastal towns, discover Swahili culture and learn about the region's history. Activities depend on weather and local conditions, but the coast offers plenty of ways to unwind after days spent on safari.</p>
+<p>A safari-and-beach holiday can combine two very different sides of Kenya in one journey.</p>
+      <div class="journal-article-cta">
+        <h3>Ready to experience this journey?</h3>
+        <p>Let David's Pristine Tours help you create a memorable African adventure.</p>
+        <a class="journal-gold-link" href="#enquiry">PLAN YOUR JOURNEY →</a>
+      </div>
+      <a class="journal-back-link" href="#journal">← EXPLORE MORE STORIES</a>
+    </div>
+  </div>
+</section>
+
+<section id="journal-story-6" class="journal-article-page">
+  <div class="journal-article-wrap">
+    <a class="journal-back-link" href="#journal">← BACK TO TRAVEL JOURNAL</a>
+    <div class="journal-article-hero">
+      <img src="./Luxury%20African%20Safari%20with%20Giraffes%20Near%20Mount%20Kilimanjaro%20_%20Tanzania%20Wildlife%20Adventure.jpeg" alt="Travelling Responsibly: Making Your Safari Matter">
+    </div>
+    <div class="journal-article-body">
+      <span class="journal-eyebrow">RESPONSIBLE TRAVEL</span>
+      <h2>Travelling Responsibly: Making Your Safari Matter</h2>
+      <p class="journal-article-intro">Discover how respectful wildlife viewing, community partnerships and thoughtful travel choices can help support the places you visit.</p>
+      <p>A responsible safari begins with respect. Wildlife should be observed without disturbing animals, guides' instructions should be followed, and visitors should avoid littering or leaving designated routes where prohibited.</p>
+<p>Travellers can also make thoughtful choices about where they stay and who they travel with. Community-owned conservancies, locally operated experiences and businesses that employ people from nearby communities can help tourism contribute to local livelihoods.</p>
+<p>Cultural experiences should be approached with curiosity and consideration. Ask before taking photographs, listen to the people sharing their traditions and remember that communities are living cultures, not attractions.</p>
+<p>Small decisions can make a meaningful difference to the future of the destinations we love.</p>
+      <div class="journal-article-cta">
+        <h3>Ready to experience this journey?</h3>
+        <p>Let David's Pristine Tours help you create a memorable African adventure.</p>
+        <a class="journal-gold-link" href="#enquiry">PLAN YOUR JOURNEY →</a>
+      </div>
+      <a class="journal-back-link" href="#journal">← EXPLORE MORE STORIES</a>
+    </div>
+  </div>
+</section>
+<style>
+.journal-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  color: #b58b42;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  border-bottom: 1px solid #b58b42;
+  padding-bottom: 7px;
+}
+.journal-article-page {
+  background: #f7f5ef;
+  padding: 75px 20px;
+  scroll-margin-top: 90px;
+}
+.journal-article-wrap {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+.journal-back-link {
+  display: inline-block;
+  color: #987338;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+.journal-article-hero {
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  margin-bottom: 45px;
+}
+.journal-article-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.journal-article-body {
+  max-width: 780px;
+  margin: auto;
+  color: #33382e;
+}
+.journal-article-body h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  margin: 18px 0 25px;
+}
+.journal-article-body p {
+  font-size: 16px;
+  line-height: 1.95;
+  margin: 0 0 22px;
+}
+.journal-article-body .journal-article-intro {
+  font-size: 19px;
+  color: #68685d;
+  margin-bottom: 35px;
+}
+.journal-article-cta {
+  background: #173b30;
+  color: #fff;
+  padding: 35px;
+  margin: 45px 0;
+}
+.journal-article-cta h3 {
+  color: #d6ad65;
+  margin-top: 0;
+}
+.journal-article-cta p {
+  color: #eee;
+}
+.journal-article-cta .journal-gold-link {
+  color: #e0bd79;
+}
+@media(max-width:600px) {
+  .journal-article-page { padding: 45px 16px; }
+  .journal-article-hero { height: 260px; margin-bottom: 30px; }
+  .journal-article-body p { font-size: 15px; }
+  .journal-article-body .journal-article-intro { font-size: 17px; }
+  .journal-article-cta { padding: 24px 18px; }
+}
+</style>
+<!-- END DAVID_JOURNAL_ARTICLE_PAGES_V1 -->
 
 <section class="about" id="about">
 
@@ -7056,5 +7408,39 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
+
+<script id="DAVID_JOURNAL_FULLSCREEN_SCRIPT_V1">
+(() => {
+  const pages = document.querySelectorAll('.journal-article-page');
+
+  pages.forEach(page => {
+    const hero = page.querySelector('.journal-article-hero');
+    const body = page.querySelector('.journal-article-body');
+    const title = body && body.querySelector('h2');
+    const eyebrow = body && body.querySelector('.journal-eyebrow');
+
+    if (hero && title && eyebrow) {
+      hero.appendChild(eyebrow);
+      hero.appendChild(title);
+    }
+  });
+
+  function updateJournalWindow() {
+    const isOpen = /^#journal-story-[1-6]$/.test(location.hash);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  window.addEventListener('hashchange', updateJournalWindow);
+  window.addEventListener('popstate', updateJournalWindow);
+  updateJournalWindow();
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' &&
+        /^#journal-story-[1-6]$/.test(location.hash)) {
+      location.hash = 'journal';
+    }
+  });
+})();
+</script>
 </body>
 </html>
