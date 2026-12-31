@@ -3691,7 +3691,7 @@ form button[type="submit"]:hover {
         <label>♧ &nbsp; TRAVELLERS</label>
         <div class="traveller-control">
           <button type="button" id="travellerMinus" aria-label="Remove traveller">−</button>
-          <strong id="travellerCount">1</strong>
+          <input type="number" id="travellerCount" min="1" max="30" step="1" value="1" inputmode="numeric" aria-label="Number of travellers">
           <button type="button" id="travellerPlus" aria-label="Add traveller">+</button>
         </div>
       </div>
@@ -5200,6 +5200,20 @@ ${data.get('message')}
 
   let travellers = 1;
 
+  countDisplay.value = travellers;
+
+  countDisplay.addEventListener('input', () => {
+    const value = Number(countDisplay.value);
+    if (countDisplay.value !== '' && Number.isInteger(value) && value >= 1 && value <= 30) {
+      travellers = value;
+    }
+  });
+
+  countDisplay.addEventListener('change', () => {
+    travellers = Math.max(1, Math.min(30, Math.floor(Number(countDisplay.value) || 1)));
+    countDisplay.value = travellers;
+  });
+
   const today = new Date();
   const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
     .toISOString().split('T')[0];
@@ -5207,12 +5221,12 @@ ${data.get('message')}
 
   minus.addEventListener('click', () => {
     travellers = Math.max(1, travellers - 1);
-    countDisplay.textContent = travellers;
+    countDisplay.value = travellers;
   });
 
   plus.addEventListener('click', () => {
     travellers = Math.min(30, travellers + 1);
-    countDisplay.textContent = travellers;
+    countDisplay.value = travellers;
   });
 
   build.addEventListener('click', () => {
@@ -7312,6 +7326,72 @@ document.addEventListener('DOMContentLoaded', function () {
   .traveller-control #travellerMinus::after {
     content: "▼";
     font-size: 13px;
+  }
+}
+
+
+/* EDITABLE TRAVELLER NUMBER */
+.traveller-control #travellerCount {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #302b25 !important;
+  text-align: center !important;
+  font: 700 20px inherit !important;
+  padding: 4px !important;
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 600px) {
+  .traveller-control {
+    display: grid !important;
+    grid-template-columns: 1fr 48px !important;
+    grid-template-rows: 1fr 1fr !important;
+    min-height: 76px !important;
+    gap: 3px !important;
+  }
+
+  .traveller-control #travellerCount {
+    grid-column: 1 !important;
+    grid-row: 1 / 3 !important;
+    width: 100% !important;
+    height: 64px !important;
+    font-size: 22px !important;
+    touch-action: manipulation;
+  }
+
+  .traveller-control #travellerPlus {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  .traveller-control #travellerMinus {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+
+  .traveller-control button {
+    width: 44px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    font-size: 0 !important;
+    touch-action: manipulation;
+  }
+
+  .traveller-control #travellerPlus::after {
+    content: "▲";
+    font-size: 14px;
+  }
+
+  .traveller-control #travellerMinus::after {
+    content: "▼";
+    font-size: 14px;
   }
 }
 
