@@ -3691,7 +3691,7 @@ form button[type="submit"]:hover {
         <label>♧ &nbsp; TRAVELLERS</label>
         <div class="traveller-control">
           <button type="button" id="travellerMinus" aria-label="Remove traveller">−</button>
-          <input type="text" id="travellerCount" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="1" autocomplete="off" aria-label="Number of travellers">
+          <input type="text" id="travellerCount" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="" placeholder="1" autocomplete="off" aria-label="Number of travellers">
           <button type="button" id="travellerPlus" aria-label="Add traveller">+</button>
         </div>
       </div>
@@ -5200,13 +5200,17 @@ ${data.get('message')}
 
   let travellers = 1;
 
-  countDisplay.value = travellers;
+  countDisplay.value = '';
 
-  countDisplay.addEventListener('focus', () => {
-    countDisplay.select();
-  });
+  const selectTravellerValue = () => {
+    if (countDisplay.value) {
+      countDisplay.setSelectionRange(0, countDisplay.value.length);
+    }
+  };
 
-  countDisplay.addEventListener('input', () => {
+  countDisplay.addEventListener('focus', selectTravellerValue);
+  countDisplay.addEventListener('click', selectTravellerValue);
+countDisplay.addEventListener('input', () => {
     const value = Number(countDisplay.value);
     if (countDisplay.value !== '' && Number.isInteger(value) && value >= 1 && value <= 30) {
       travellers = value;
@@ -7283,81 +7287,37 @@ document.addEventListener('DOMContentLoaded', function () {
 /* END DAVID_TRAVEL_JOURNAL_V1 */
 
 
-/* MOBILE TRAVELLER COUNTER FIX */
-@media (max-width: 600px) {
-  .traveller-control {
-    display: grid !important;
-    grid-template-columns: 1fr 46px !important;
-    grid-template-rows: 1fr 1fr !important;
-    align-items: center !important;
-    min-height: 68px !important;
-    padding: 5px 8px !important;
-    gap: 2px !important;
-  }
 
-  .traveller-control strong {
-    grid-column: 1 !important;
-    grid-row: 1 / 3 !important;
-    justify-self: center !important;
-    font-size: 20px !important;
-  }
-
-  .traveller-control #travellerPlus {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-  }
-
-  .traveller-control #travellerMinus {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-  }
-
-  .traveller-control button {
-    width: 42px !important;
-    height: 27px !important;
-    min-height: 27px !important;
-    padding: 0 !important;
-    font-size: 0 !important;
-    line-height: 1 !important;
-    touch-action: manipulation;
-  }
-
-  .traveller-control #travellerPlus::after {
-    content: "▲";
-    font-size: 13px;
-  }
-
-  .traveller-control #travellerMinus::after {
-    content: "▼";
-    font-size: 13px;
-  }
-}
-
-
-/* EDITABLE TRAVELLER NUMBER */
+/* CLEAN MOBILE TRAVELLER CONTROL */
 .traveller-control #travellerCount {
   display: block !important;
+  flex: 1 1 auto !important;
   width: 100% !important;
   min-width: 0 !important;
-  height: 46px !important;
+  height: 52px !important;
+  padding: 8px !important;
   border: 0 !important;
   outline: none !important;
   background: transparent !important;
   color: #302b25 !important;
   text-align: center !important;
-  font: 700 20px inherit !important;
-  padding: 4px !important;
-  appearance: auto !important;
-  -webkit-appearance: auto !important;
+  font-family: inherit !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
   pointer-events: auto !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: text !important;
+  touch-action: manipulation !important;
 }
 
 @media (max-width: 600px) {
   .traveller-control {
     display: grid !important;
-    grid-template-columns: 1fr 48px !important;
+    grid-template-columns: minmax(0, 1fr) 48px !important;
     grid-template-rows: 1fr 1fr !important;
     min-height: 76px !important;
+    padding: 5px 8px !important;
     gap: 3px !important;
   }
 
@@ -7367,7 +7327,6 @@ document.addEventListener('DOMContentLoaded', function () {
     width: 100% !important;
     height: 64px !important;
     font-size: 22px !important;
-    touch-action: manipulation;
   }
 
   .traveller-control #travellerPlus {
@@ -7385,7 +7344,7 @@ document.addEventListener('DOMContentLoaded', function () {
     height: 32px !important;
     min-height: 32px !important;
     font-size: 0 !important;
-    touch-action: manipulation;
+    touch-action: manipulation !important;
   }
 
   .traveller-control #travellerPlus::after {
