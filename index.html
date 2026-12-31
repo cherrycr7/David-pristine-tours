@@ -3691,7 +3691,7 @@ form button[type="submit"]:hover {
         <label>♧ &nbsp; TRAVELLERS</label>
         <div class="traveller-control">
           <button type="button" id="travellerMinus" aria-label="Remove traveller">−</button>
-          <input type="number" id="travellerCount" min="1" max="30" step="1" value="1" inputmode="numeric" aria-label="Number of travellers">
+          <input type="text" id="travellerCount" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="1" autocomplete="off" aria-label="Number of travellers">
           <button type="button" id="travellerPlus" aria-label="Add traveller">+</button>
         </div>
       </div>
@@ -5201,6 +5201,10 @@ ${data.get('message')}
   let travellers = 1;
 
   countDisplay.value = travellers;
+
+  countDisplay.addEventListener('focus', () => {
+    countDisplay.select();
+  });
 
   countDisplay.addEventListener('input', () => {
     const value = Number(countDisplay.value);
