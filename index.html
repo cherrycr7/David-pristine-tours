@@ -5202,17 +5202,16 @@ ${data.get('message')}
 
   countDisplay.value = '';
 
-  const selectTravellerValue = () => {
-    if (countDisplay.value) {
-      countDisplay.setSelectionRange(0, countDisplay.value.length);
-    }
-  };
+  countDisplay.addEventListener('input', () => {
+    countDisplay.value = countDisplay.value.replace(/[^0-9]/g, '').slice(0, 2);
 
-  countDisplay.addEventListener('focus', selectTravellerValue);
-  countDisplay.addEventListener('click', selectTravellerValue);
-countDisplay.addEventListener('input', () => {
+    if (countDisplay.value === '') {
+      travellers = 1;
+      return;
+    }
+
     const value = Number(countDisplay.value);
-    if (countDisplay.value !== '' && Number.isInteger(value) && value >= 1 && value <= 30) {
+    if (Number.isInteger(value) && value >= 1 && value <= 30) {
       travellers = value;
     }
   });
@@ -5238,6 +5237,12 @@ countDisplay.addEventListener('input', () => {
   });
 
   build.addEventListener('click', () => {
+    const entered = countDisplay.value.trim();
+    travellers = entered === ''
+      ? 1
+      : Math.max(1, Math.min(30, Math.floor(Number(entered)) || 1));
+    countDisplay.value = String(travellers);
+
     const packageSelect = document.getElementById('packageSelect');
     const enquiryDate = document.querySelector('#enquiryForm [name="date"]');
     const guests = document.querySelector('#enquiryForm [name="guests"]');
